@@ -76,28 +76,9 @@ app.get('/css/scores.css', (req, res) => {
     res.sendFile(path.join(__dirname, '/static/scoreboard/scores.css'))
 })
 
-// Polices d'écriture : tous les fichiers du dossier font sont publics
-app.get('/fonts/:file', (req, res) => {
-    const fileName = req.params.file;
-    const filePath = path.join(__dirname, 'static/fonts', fileName)
-    if (fs.existsSync(filePath)) {
-        res.sendFile(filePath);
-    } else {
-        res.status(404).send('Fichier non trouvé');
-    }
-})
-
-
-// images
-app.get('/images/:file', (req, res) => {
-    const fileName = req.params.file;
-    const filePath = path.join(__dirname, 'static/img', fileName)
-    if (fs.existsSync(filePath)) {
-        res.sendFile(filePath);
-    } else {
-        res.status(404).send('Image non trouvée');
-    }
-})
+// Polices d'écriture et images : servies par express.static (bloque les "..")
+app.use('/fonts', express.static(path.join(__dirname, 'static/fonts')));
+app.use('/images', express.static(path.join(__dirname, 'static/img')));
 
 
 // Ecouter les requêtes POST sur /sendscores
